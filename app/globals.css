@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Modo claro (padrão) */
+  --background: 255 255 255;
+  --foreground: 15 23 42;
+  --card: 255 255 255;
+  --card-foreground: 15 23 42;
+  --popover: 255 255 255;
+  --popover-foreground: 15 23 42;
+  --primary: 15 23 42;
+  --primary-foreground: 248 250 252;
+  --secondary: 241 245 249;
+  --secondary-foreground: 15 23 42;
+  --muted: 241 245 249;
+  --muted-foreground: 100 116 139;
+  --accent: 241 245 249;
+  --accent-foreground: 15 23 42;
+  --destructive: 239 68 68;
+  --destructive-foreground: 248 250 252;
+  --border: 226 232 240;
+  --input: 226 232 240;
+  --ring: 100 116 139;
+  --chart-1: 12 74 110;
+  --chart-2: 16 185 129;
+  --chart-3: 245 158 11;
+  --chart-4: 239 68 68;
+  --chart-5: 139 92 246;
+  --radius: 0.5rem;
+  --sidebar: 248 250 252;
+  --sidebar-foreground: 15 23 42;
+  --sidebar-primary: 15 23 42;
+  --sidebar-primary-foreground: 248 250 252;
+  --sidebar-accent: 241 245 249;
+  --sidebar-accent-foreground: 15 23 42;
+  --sidebar-border: 226 232 240;
+  --sidebar-ring: 100 116 139;
+}
+
+.dark {
+  /* Modo escuro com tema azul neon */
+  --background: 5 8 20;
+  --foreground: 0 229 255;
+  --card: 10 15 30;
+  --card-foreground: 0 229 255;
+  --popover: 10 15 30;
+  --popover-foreground: 0 229 255;
+  --primary: 0 229 255;
+  --primary-foreground: 5 8 20;
+  --secondary: 15 25 45;
+  --secondary-foreground: 0 229 255;
+  --muted: 20 30 50;
+  --muted-foreground: 100 180 220;
+  --accent: 0 255 255;
+  --accent-foreground: 5 8 20;
+  --destructive: 255 50 100;
+  --destructive-foreground: 255 255 255;
+  --border: 30 50 80;
+  --input: 15 25 45;
+  --ring: 0 229 255;
+  --chart-1: 0 229 255;
+  --chart-2: 100 180 220;
+  --chart-3: 0 255 255;
+  --chart-4: 50 200 255;
+  --chart-5: 150 220 255;
+  --sidebar: 10 15 30;
+  --sidebar-foreground: 0 229 255;
+  --sidebar-primary: 0 229 255;
+  --sidebar-primary-foreground: 5 8 20;
+  --sidebar-accent: 15 25 45;
+  --sidebar-accent-foreground: 0 229 255;
+  --sidebar-border: 30 50 80;
+  --sidebar-ring: 0 229 255;
+}
+
+
+@layer base {
+  * {
+    border-color: rgb(var(--border));
+  }
+  body {
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Força o modo escuro */
+  .dark body {
+    background-color: rgb(5 8 20) !important;
+    color: rgb(0 229 255) !important;
+  }
+  
+  .dark {
+    background-color: rgb(5 8 20) !important;
+  }
+  
+  /* Garante que todos os elementos usem o tema escuro */
+  .dark * {
+    border-color: rgb(30 50 80);
+  }
+}
+
+/* Custom scrollbar com azul neon */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(5 8 20);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.5);
+}
+
+/* Efeitos de brilho neon */
+.glow-text {
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.5), 0 0 20px rgba(0, 229, 255, 0.3);
+}
+
+.glow-border {
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.3), 0 0 20px rgba(0, 229, 255, 0.1);
+}
+
+.glow-strong {
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.5), 0 0 30px rgba(0, 229, 255, 0.3), 0 0 45px rgba(0, 229, 255, 0.1);
+}
+
+/* Animações */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 30s linear infinite;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.6), 0 0 30px rgba(0, 229, 255, 0.3);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
